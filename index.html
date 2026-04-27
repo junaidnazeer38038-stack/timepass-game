@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Love Game ❤️</title>
+
+  <style>
+    body{
+      text-align:center;
+      font-family:Arial;
+      background:#ffe6f0;
+      height:100vh;
+      overflow:hidden;
+      margin:0;
+    }
+
+    h1{
+      margin-top:40px;
+    }
+
+    /* ✅ CENTER FIXED STICKER */
+    #sticker{
+      display:none;
+      width:160px;
+      position:absolute;
+      top:45%;
+      left:50%;
+      transform:translate(-50%, -50%);
+    }
+
+    button{
+      padding:10px 20px;
+      font-size:18px;
+      border:none;
+      border-radius:10px;
+      cursor:pointer;
+      position:absolute;
+    }
+
+    #yes{
+      background:green;
+      color:white;
+      left:40%;
+      top:75%;
+    }
+
+    #no{
+      background:red;
+      color:white;
+      left:55%;
+      top:75%;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>Do you love me? ❤️</h1>
+
+<img id="sticker">
+
+<button id="yes" onclick="yesClick()">Yes 💖</button>
+<button id="no" onclick="noClick()">No 😜</button>
+
+<script>
+
+var noStickers = [
+  "https://media.giphy.com/media/ROF8OQvDmxytW/giphy.gif",
+  "https://media.giphy.com/media/3o6ZsZdSYO2P7hQ6gY/giphy.gif",
+  "https://media.giphy.com/media/d2lcHJTG5Tscg/giphy.gif",
+  "https://media.giphy.com/media/OPU6wzx8JrHna/giphy.gif",
+  "https://media.giphy.com/media/l4FGGafcOHmrlQxGg/giphy.gif"
+];
+
+var noLines = [
+  "Soch lo dubara 😏",
+  "Dil thoda sa toot gaya 💔",
+  "Acha ye decision final hai? 😢",
+  "Tum mujhe hurt kar rahe ho 🥺",
+  "Ab to had ho gayi 😭"
+];
+
+var yesStickers = [
+  "https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif",
+  "https://media.giphy.com/media/3oz8xLd9DJq2l2VFtu/giphy.gif",
+  "https://media.giphy.com/media/l0MYC0LajbaPoEADu/giphy.gif"
+];
+
+var yesLines = [
+  "Finally 😎 Dil jeet liya ❤️",
+  "I knew it 😍",
+  "Aww love you too 💖"
+];
+
+var index = 0;
+var escapeMode = false;
+
+// 💥 first load sticker
+window.onload = function(){
+  var img = document.getElementById("sticker");
+  img.style.display = "block";
+  img.src = noStickers[0];
+}
+
+// 💖 YES CLICK
+function yesClick(){
+  var img = document.getElementById("sticker");
+  img.style.display = "block";
+
+  img.src = yesStickers[Math.floor(Math.random() * yesStickers.length)];
+
+  document.querySelector("h1").innerText =
+    yesLines[Math.floor(Math.random() * yesLines.length)];
+}
+
+// 💔 NO CLICK
+function noClick(){
+  var img = document.getElementById("sticker");
+
+  img.style.display = "block";
+
+  if(!escapeMode){
+    img.src = noStickers[index];
+    document.querySelector("h1").innerText = noLines[index];
+
+    index++;
+
+    if(index >= noStickers.length){
+      escapeMode = true;
+      document.querySelector("h1").innerText = "Ab pakarna mushkil hai 😈";
+    }
+  }
+}
+
+// 😈 NO ESCAPE
+document.getElementById("no").addEventListener("mouseover", function(){
+  if(escapeMode){
+    var x = Math.random() * (window.innerWidth - 100);
+    var y = Math.random() * (window.innerHeight - 100);
+
+    this.style.left = x + "px";
+    this.style.top = y + "px";
+  }
+});
+
+</script>
+
+</body>
+</html>
